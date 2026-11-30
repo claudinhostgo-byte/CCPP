@@ -97,10 +97,15 @@
   .muro .etq2{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde-txt)}
   .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:22px;list-style:none}
   @media(max-width:560px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.idea{min-height:118px;font-size:.88rem;padding:20px 13px 14px}}
-  .idea{position:relative;padding:22px 18px 20px;min-height:150px;border-radius:3px;color:var(--navy-deep);font-weight:600;font-size:.98rem;line-height:1.45;box-shadow:0 8px 18px rgba(6,30,60,.12);overflow-wrap:anywhere}
+  .idea{position:relative;padding:22px 18px 20px;min-height:150px;border-radius:3px;color:var(--navy-deep);font-weight:600;font-size:.98rem;line-height:1.45;box-shadow:0 8px 18px rgba(6,30,60,.12);overflow-wrap:break-word}
   .idea::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:rgba(6,30,60,.08)}
   .idea.destacada{box-shadow:0 0 0 4px var(--navy),0 8px 18px rgba(6,30,60,.12)}
   .c0{background:#F07818}.c1{background:#8FD471}.c2{background:#FFFFFF;border:1px solid var(--linea)}.c3{background:#4F9622}
+  .idea.pendiente{outline:3px dashed rgba(6,30,60,.55);outline-offset:-8px}
+  .idea .marca{display:block;width:max-content;margin-bottom:8px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);color:var(--navy-deep);padding:3px 8px;border-radius:99px}
+  .demo{position:sticky;top:0;z-index:20;background:var(--naranja-suave);border-bottom:2px solid var(--naranja);color:#7A3A08;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:10px 18px;font-size:.88rem;text-align:center}
+  .demo button{font:700 .85rem 'Montserrat',sans-serif;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
+  @media(max-width:560px){.demo{position:static;padding:8px 12px;gap:6px 10px;font-size:.8rem}.demo button{min-height:36px;padding:7px 14px;font-size:.8rem}}
   .vacio{margin-top:18px;background:var(--card);border:1px dashed var(--verde-borde);border-radius:14px;padding:26px;text-align:center;color:var(--texto2)}
 
   footer{margin-top:56px;background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
@@ -222,52 +227,65 @@ const LUGARES = (() => {
 })();
 const COLORES = ['#F07818','#8FD471','#FFFFFF','#4F9622'];
 
-/* ---------- Mostrar las ideas publicadas ---------- */
+/* ---------- Modo de prueba: ?demo en la dirección. Nada se guarda. ---------- */
+const DEMO = new URLSearchParams(location.search).has('demo');
+const EJEMPLOS = ['Una feria de emprendimiento de las familias','Una tarde de juegos de mesa familiares','Un huerto escolar con los cursos','Más actividades deportivas con padres e hijos','Una corrida familiar solidaria','Un picnic de fin de año en el patio','Talleres de cocina saludable para niños y apoderados','Un mural hecho por las familias en la entrada','Charlas para apoderados sobre uso de pantallas','Un día de intercambio de libros'];
+
+/* ---------- Mostrar las ideas ---------- */
 const $ = (id) => document.getElementById(id);
-function mostrar(ideas){
-  const minis = $('minis'), lista = $('ideas');
-  minis.textContent = ''; lista.textContent = '';
-  const n = ideas.length;
-  $('cuenta').innerHTML = n ? '<b>' + n + (n === 1 ? ' idea' : ' ideas') + '</b> en el árbol' + (n > LUGARES.length ? ' (se muestran ' + LUGARES.length + ' en la copa)' : '') : 'Todavía no hay ideas publicadas';
-  $('vacio').hidden = n > 0;
-  if (!n) $('vacio').textContent = 'Aún no hay ideas publicadas. Las ideas aparecen aquí cuando la directiva las revisa. ¡La tuya puede ser la primera!';
-  ideas.forEach((it, i) => {
-    const color = i % 4;
-    const li = document.createElement('li');
-    li.className = 'idea c' + color; li.id = 'idea-' + i; li.textContent = it.idea;
-    li.style.transform = 'rotate(' + (((i * 37) % 7) - 3) * .6 + 'deg)';
-    lista.appendChild(li);
-    if (i < LUGARES.length){
-      const [x,y,g] = LUGARES[i];
-      const a = el('g',{class:'mini',transform:'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + g.toFixed(1) + ')',tabindex:'0',role:'link','aria-label':'Idea: ' + it.idea},minis);
-      const p = el('g',{},a);
-      p.style.animationDelay = Math.min(i * 40, 1600) + 'ms';
-      el('rect',{x:-24,y:-21,width:52,height:50,fill:'rgba(6,30,60,.16)'},p);
-      el('rect',{class:'fondo',x:-27,y:-27,width:54,height:54,rx:2,fill:COLORES[color],stroke:color === 2 ? '#DFE6EE' : 'none','stroke-width':2},p);
-      el('rect',{x:-27,y:-27,width:54,height:9,fill:'rgba(6,30,60,.12)'},p);
-      el('path',{d:'M-17 -6 h34 M-17 5 h28 M-17 16 h20',stroke:'#061E3C','stroke-width':3,'stroke-linecap':'round',opacity:.55},p);
-      el('title',{},a).textContent = it.idea;
-      const ir = () => { const c = $('idea-' + i); c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.add('destacada'); setTimeout(() => c.classList.remove('destacada'), 2200); };
-      a.addEventListener('click', ir);
-      a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ir(); } });
-    }
-  });
+let total = 0; // post-its ya pegados en el árbol (publicadas + las propias de esta visita)
+function pintar(it, extra){
+  const i = total++, color = i % 4, pendiente = extra && extra.pendiente;
+  const li = document.createElement('li');
+  li.className = 'idea c' + color + (pendiente ? ' pendiente' : ''); li.id = 'idea-' + i; li.textContent = it.idea;
+  if (pendiente){ const t = document.createElement('span'); t.className = 'marca'; t.textContent = 'En revisión'; li.prepend(t); }
+  li.style.transform = 'rotate(' + (((i * 37) % 7) - 3) * .6 + 'deg)';
+  $('ideas').appendChild(li);
+  if (i < LUGARES.length){
+    const [x,y,g] = LUGARES[i];
+    const a = el('g',{class:'mini',transform:'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + g.toFixed(1) + ')',tabindex:'0',role:'link','aria-label':'Idea: ' + it.idea},$('minis'));
+    const p = el('g',{},a);
+    p.style.animationDelay = (extra && extra.ahora ? 0 : Math.min(i * 40, 1600)) + 'ms';
+    el('rect',{x:-24,y:-21,width:52,height:50,fill:'rgba(6,30,60,.16)'},p);
+    el('rect',{class:'fondo',x:-27,y:-27,width:54,height:54,rx:2,fill:COLORES[color],stroke:pendiente ? '#0A2E5C' : (color === 2 ? '#DFE6EE' : 'none'),'stroke-width':pendiente ? 3 : 2,'stroke-dasharray':pendiente ? '6 5' : 'none'},p);
+    el('rect',{x:-27,y:-27,width:54,height:9,fill:'rgba(6,30,60,.12)'},p);
+    el('path',{d:'M-17 -6 h34 M-17 5 h28 M-17 16 h20',stroke:'#061E3C','stroke-width':3,'stroke-linecap':'round',opacity:.55},p);
+    el('title',{},a).textContent = it.idea;
+    const ir = () => { const c = $('idea-' + i); c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.add('destacada'); setTimeout(() => c.classList.remove('destacada'), 2200); };
+    a.addEventListener('click', ir);
+    a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ir(); } });
+  }
+  $('vacio').hidden = true;
+  contar();
 }
+let publicadas = 0;
+function contar(){
+  const n = DEMO ? total : publicadas;
+  $('cuenta').innerHTML = n ? '<b>' + n + (n === 1 ? ' idea' : ' ideas') + '</b> en el árbol' + (total > LUGARES.length ? ' (se muestran ' + LUGARES.length + ' en la copa)' : '') : (total ? 'Tu idea está en revisión' : 'Todavía no hay ideas publicadas');
+}
+function vacio(texto){ $('vacio').hidden = false; $('vacio').textContent = texto; }
 
 async function cargar(){
-  if (!URL_PLANILLA){
-    $('cuenta').textContent = 'El árbol virtual se está preparando';
-    $('vacio').hidden = false; $('vacio').textContent = 'Muy pronto vas a poder ver aquí las ideas de la comunidad.';
+  if (DEMO){
+    const b = document.createElement('div'); b.className = 'demo';
+    b.innerHTML = '<p><b>Modo de prueba.</b> Las ideas no se guardan y desaparecen al recargar la página.</p><button type="button" id="ejemplos">Pegar 10 ideas de ejemplo</button>';
+    document.body.prepend(b);
+    $('ejemplos').addEventListener('click', () => EJEMPLOS.forEach((t, k) => setTimeout(() => pintar({ idea: t }, { ahora: true }), k * 180)));
+    contar(); vacio('Escribe una idea y pégala en el árbol para ver cómo se ve.');
     return;
   }
+  if (!URL_PLANILLA){ $('cuenta').textContent = 'El árbol virtual se está preparando'; vacio('Muy pronto vas a poder ver aquí las ideas de la comunidad.'); return; }
   try{
     const r = await fetch(URL_PLANILLA + '?t=' + Date.now());
     const d = await r.json();
     if (!d.ok) throw new Error();
-    mostrar(d.ideas || []);
+    publicadas = (d.ideas || []).length;
+    (d.ideas || []).forEach((it) => pintar(it));
+    contar();
+    if (!publicadas) vacio('Aún no hay ideas publicadas. Las ideas aparecen aquí cuando la directiva las revisa. ¡La tuya puede ser la primera!');
   }catch(e){
     $('cuenta').textContent = 'No pudimos cargar las ideas en este momento';
-    $('vacio').hidden = false; $('vacio').textContent = 'Intenta recargar la página en unos minutos.';
+    vacio('Intenta recargar la página en unos minutos.');
   }
 }
 
@@ -275,19 +293,24 @@ async function cargar(){
 const campo = $('idea'), contador = $('contador'), estado = $('estado'), boton = $('enviar');
 campo.addEventListener('input', () => { const n = campo.value.length; contador.textContent = n + ' / 400'; contador.classList.toggle('lleno', n >= 400); });
 function aviso(tipo, texto){ estado.className = 'estado ' + tipo; estado.textContent = texto; }
+function limpiar(){ campo.value = ''; contador.textContent = '0 / 400'; }
+function verArbol(){ if (window.matchMedia('(max-width: 860px)').matches) $('t-arbol').scrollIntoView({behavior:'smooth', block:'start'}); }
 
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const idea = campo.value.trim();
+  const idea = campo.value.replace(/\s+/g, ' ').trim();
   if (idea.length < 5){ aviso('error', 'Escribe tu idea antes de pegarla en el árbol.'); campo.focus(); return; }
+  if (DEMO){ pintar({ idea }, { ahora: true }); limpiar(); aviso('ok', 'Modo de prueba: tu idea se pegó en el árbol, pero no se guardó.'); verArbol(); return; }
   if (!URL_PLANILLA){ aviso('info', 'El árbol virtual todavía no está conectado. Vuelve a intentarlo pronto.'); return; }
   boton.disabled = true; boton.textContent = 'Guardando tu idea…';
   try{
     const r = await fetch(URL_PLANILLA, { method:'POST', body: JSON.stringify({ idea, web: $('web').value }) });
     const d = await r.json();
     if (!d.ok) throw new Error();
-    campo.value = ''; contador.textContent = '0 / 400';
-    aviso('ok', '¡Gracias! Tu idea quedó guardada. La vamos a revisar y pronto aparecerá en el árbol.');
+    limpiar();
+    pintar({ idea }, { ahora: true, pendiente: true });
+    aviso('ok', '¡Gracias! Tu idea quedó guardada. La vamos a revisar y pronto aparecerá en el árbol para todos.');
+    verArbol();
   }catch(err){
     aviso('error', 'No pudimos guardar tu idea. Revisa tu conexión e inténtalo de nuevo.');
   }finally{
