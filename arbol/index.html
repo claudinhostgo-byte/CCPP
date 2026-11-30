@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Árbol de las Ideas · CPMATCH — Trewhela's School Chicureo</title>
+<meta name="description" content="Deja tu idea en el árbol virtual del Centro de Padres, Madres y Apoderados de Trewhela's School, sede Chicureo: una actividad en familia, una mejora para la vida escolar o una manera de encontrarnos más como comunidad.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Árbol de las Ideas · CPMATCH">
+<meta property="og:description" content="¿Qué te gustaría que hiciéramos juntos como comunidad escolar? Deja tu idea en nuestro árbol virtual.">
+<meta property="og:image" content="https://claudinhostgo-byte.github.io/CCPP/assets/cpmatch/logo-circulo.webp">
+<meta property="og:url" content="https://claudinhostgo-byte.github.io/CCPP/arbol/">
+<meta property="og:locale" content="es_CL">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Kit de marca CPMATCH v1.9: navy manda, verde identifica, naranja solo para la acción. */
+  :root{
+    --navy:#0A2E5C; --navy-deep:#061E3C;
+    --verde:#4F9622; --verde-txt:#3E7A1B; --verde-claro:#8FD471; --verde-suave:#E9F4E1; --verde-borde:#BFDDA8;
+    --naranja:#F07818; --naranja-txt:#C25A0D; --naranja-suave:#FDEEDF;
+    --rojo:#C0492F;
+    --texto:#15202E; --texto2:#55657A; --bg:#F4F7FA; --card:#FFFFFF; --linea:#DFE6EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--verde-txt)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* Cabecera: portada del kit, navy profundo con las hojas en la esquina */
+  .cab{position:relative;overflow:hidden;background:var(--navy-deep);color:#fff;padding:22px 0 64px}
+  .cab .hojas{position:absolute;right:0;top:0;width:min(34vw,380px);height:auto;pointer-events:none}
+  .cab .wrap{position:relative}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .firma{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;min-width:0}
+  .firma img{width:58px;height:58px;flex:none}
+  .firma b{display:block;font-weight:800;font-size:1.45rem;line-height:1;letter-spacing:-.01em}
+  .firma b i{font-style:normal;color:var(--verde-claro)}
+  .firma span{display:block;font-size:.74rem;font-weight:600;opacity:.85;margin-top:5px;line-height:1.3}
+  .volver{color:#fff;font-size:.82rem;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:7px 14px;white-space:nowrap;position:relative;z-index:1;background:rgba(6,30,60,.55)}
+  .volver:hover{background:rgba(255,255,255,.12)}
+  .hero{margin-top:56px;max-width:720px}
+  .etq{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde-claro)}
+  .hero h1{font-size:clamp(2.3rem,6.2vw,4rem);font-weight:800;line-height:1.04;letter-spacing:-.025em;margin-top:12px;text-wrap:balance}
+  .hero p.preg{font-size:clamp(1.1rem,2.6vw,1.45rem);font-weight:600;margin-top:16px;max-width:620px}
+  .hero p.sub{font-size:1rem;color:#C3D3E4;margin-top:12px;max-width:620px}
+
+  /* Cuerpo: formulario y árbol */
+  .cuerpo{margin-top:-34px;position:relative}
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--linea);border-radius:18px;box-shadow:0 12px 32px rgba(10,46,92,.08);padding:26px}
+  .card h2{font-size:1.35rem;font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:-.01em}
+  .card .ayuda{color:var(--texto2);font-size:.93rem;margin-top:8px}
+  .ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ejemplos span{font-size:.8rem;font-weight:600;color:var(--navy-deep);padding:6px 10px;border-radius:4px}
+  .postit-campo{position:relative;margin-top:18px;background:#FFF6EC;border-radius:4px;box-shadow:0 6px 16px rgba(6,30,60,.12);padding:18px 18px 12px;transform:rotate(-.6deg)}
+  .postit-campo::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(240,120,24,.22);border-radius:4px 4px 0 0}
+  .postit-campo label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--naranja-txt);margin-top:4px}
+  textarea{width:100%;min-height:150px;resize:vertical;border:0;background:transparent;font:500 1.05rem/1.5 'Montserrat',sans-serif;color:var(--texto);margin-top:6px;outline:none}
+  .postit-campo:focus-within{box-shadow:0 0 0 3px var(--navy),0 6px 16px rgba(6,30,60,.12)}
+  .contador{text-align:right;font-size:.75rem;color:var(--texto2)}
+  .contador.lleno{color:var(--rojo);font-weight:700}
+  .nota{font-size:.82rem;color:var(--texto2);margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+  .nota svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--verde-txt)}
+  .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;width:100%;min-height:52px;border:0;border-radius:99px;background:var(--naranja);color:var(--navy-deep);font:700 1.02rem 'Montserrat',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(240,120,24,.28);transition:transform .15s, box-shadow .15s}
+  .boton:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(240,120,24,.34)}
+  .boton:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+  .boton[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+  .estado{margin-top:14px;font-size:.92rem;font-weight:600;border-radius:10px;padding:12px 14px;display:none}
+  .estado.ok{display:block;background:var(--verde-suave);color:var(--navy)}
+  .estado.error{display:block;background:#FBE9E5;color:#8E2F1C}
+  .estado.info{display:block;background:var(--naranja-suave);color:#7A3A08}
+
+  /* El árbol */
+  .arbol-card{padding:22px 18px 10px;text-align:center}
+  .arbol-card h2{text-align:center}
+  .arbol-card .cuenta{font-size:.9rem;color:var(--texto2);margin-top:4px}
+  .arbol-card .cuenta b{color:var(--verde-txt)}
+  svg.arbol{width:100%;height:auto;display:block;margin-top:8px}
+  svg.arbol .mini{cursor:pointer;transition:transform .2s}
+  svg.arbol .mini:focus{outline:none}
+  svg.arbol .mini:focus rect.fondo,svg.arbol .mini:hover rect.fondo{stroke:var(--navy);stroke-width:4}
+  @keyframes cae{from{opacity:0;transform:translateY(-26px) scale(.6)}to{opacity:1;transform:none}}
+  svg.arbol .mini > g{animation:cae .55s cubic-bezier(.2,.9,.3,1.3) both;transform-box:fill-box;transform-origin:center}
+  @media(prefers-reduced-motion:reduce){svg.arbol .mini > g{animation:none}}
+
+  /* Muro de ideas publicadas */
+  .muro{margin:46px 0 10px}
+  .muro-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .muro h2{font-size:1.6rem;font-weight:800;color:var(--navy);letter-spacing:-.015em}
+  .muro .etq2{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verde-txt)}
+  .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:22px;list-style:none}
+  @media(max-width:560px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.idea{min-height:118px;font-size:.88rem;padding:20px 13px 14px}}
+  .idea{position:relative;padding:22px 18px 20px;min-height:150px;border-radius:3px;color:var(--navy-deep);font-weight:600;font-size:.98rem;line-height:1.45;box-shadow:0 8px 18px rgba(6,30,60,.12);overflow-wrap:anywhere}
+  .idea::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:rgba(6,30,60,.08)}
+  .idea.destacada{box-shadow:0 0 0 4px var(--navy),0 8px 18px rgba(6,30,60,.12)}
+  .c0{background:#F07818}.c1{background:#8FD471}.c2{background:#FFFFFF;border:1px solid var(--linea)}.c3{background:#4F9622}
+  .vacio{margin-top:18px;background:var(--card);border:1px dashed var(--verde-borde);border-radius:14px;padding:26px;text-align:center;color:var(--texto2)}
+
+  footer{margin-top:56px;background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
+  footer .hojas-ii{position:absolute;left:0;bottom:0;width:min(26vw,240px);pointer-events:none}
+  footer .wrap{position:relative;padding-top:42px;padding-bottom:42px;text-align:center}
+  footer .lema{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.1}
+  footer p.pie{font-size:.82rem;color:#C3D3E4;margin-top:14px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <img class="hojas" src="../assets/cpmatch/hojas-portada-sd.webp" alt="">
+  <div class="wrap">
+    <div class="barra">
+      <a class="firma" href="../">
+        <img src="../assets/cpmatch/logo-circulo.webp" alt="Símbolo CPMATCH">
+        <div><b>CPMA<i>TCH</i></b><span>Centro de Padres, Madres y Apoderados<br>Trewhela's School · Chicureo</span></div>
+      </a>
+    </div>
+    <div class="hero">
+      <p class="etq">Una invitación a todas nuestras familias</p>
+      <h1>El Árbol de las Ideas</h1>
+      <p class="preg">¿Qué te gustaría que hiciéramos juntos como comunidad escolar?</p>
+      <p class="sub">Como nuevo Centro de Padres, Madres y Apoderados, queremos escuchar a toda la comunidad y ser un facilitador. Deja aquí tu idea o pégala en un post-it en el árbol de la entrada del colegio: miércoles 2 y viernes 4 de diciembre (8:00 h y a la salida) y miércoles 16 y jueves 17 (de 8:00 a 13:00 h).</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap cuerpo">
+  <div class="grid">
+    <section class="card" aria-labelledby="t-form">
+      <h2 id="t-form">Deja tu idea</h2>
+      <p class="ayuda">Una idea que te gustaría ver realizada en el colegio. Por ejemplo:</p>
+      <div class="ejemplos" aria-hidden="true">
+        <span style="background:#F07818">Una actividad en familia</span>
+        <span style="background:#8FD471">Una mejora para la vida escolar</span>
+        <span style="background:#4F9622">Una manera de encontrarnos más</span>
+      </div>
+      <form id="form" novalidate>
+        <div class="postit-campo">
+          <label for="idea">Tu idea</label>
+          <textarea id="idea" name="idea" maxlength="400" required aria-describedby="contador nota"></textarea>
+          <p class="contador" id="contador" aria-live="polite">0 / 400</p>
+        </div>
+        <div class="trampa" aria-hidden="true">
+          <label for="web">No completar</label>
+          <input id="web" name="web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="nota" id="nota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Es anónima: no pedimos tu nombre ni tu correo. Te pedimos no incluir nombres de personas. Revisamos cada idea antes de sumarla al árbol.</span>
+        </p>
+        <button class="boton" id="enviar" type="submit">Pegar mi idea en el árbol</button>
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card arbol-card" aria-labelledby="t-arbol">
+      <h2 id="t-arbol">Nuestro árbol</h2>
+      <p class="cuenta" id="cuenta">Cargando ideas…</p>
+      <svg class="arbol" id="arbol" viewBox="0 0 800 1080" role="img" aria-labelledby="t-arbol cuenta">
+        <g id="copa-borde" fill="#BFDDA8"></g>
+        <g id="copa" fill="#E9F4E1"></g>
+        <g id="ramas" fill="none" stroke="#0A2E5C" stroke-linecap="round"></g>
+        <ellipse cx="400" cy="1050" rx="170" ry="14" fill="#BFDDA8"/>
+        <path d="M318 1050 Q372 1020 373 930 Q374 850 386 780 L414 780 Q426 850 427 930 Q428 1020 482 1050 Z" fill="#0A2E5C"/>
+        <path d="M404 786 Q414 860 414 930 Q414 1010 446 1044 L474 1048 Q426 1020 425 930 Q424 850 413 784 Z" fill="#061E3C"/>
+        <g id="minis"></g>
+      </svg>
+    </section>
+  </div>
+
+  <section class="muro" aria-labelledby="t-muro">
+    <div class="muro-cab">
+      <div>
+        <p class="etq2">Ideas de la comunidad</p>
+        <h2 id="t-muro">Lo que ya está en el árbol</h2>
+      </div>
+    </div>
+    <ul class="ideas" id="ideas"></ul>
+    <p class="vacio" id="vacio" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <img class="hojas-ii" src="../assets/cpmatch/hojas-portada-ii.webp" alt="">
+  <div class="wrap">
+    <p class="lema">Participar es aportar, conectar y transformar.</p>
+    <p class="pie">Centro de Padres, Madres y Apoderados · Trewhela's School, sede Chicureo</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — pegar aquí la URL de la aplicación web del
+   Apps Script de la planilla (termina en /exec).
+   ============================================================ */
+const URL_PLANILLA = '';
+
+/* ---------- El árbol: copa, ramas y lugares para los post-its ---------- */
+const COPA = [[290,180,130],[510,180,130],[400,160,120],[180,300,150],[620,300,150],[400,310,230],[135,460,115],[665,460,115],[400,480,260],
+              [190,610,140],[610,610,140],[300,680,130],[500,680,130],[400,640,170]];
+const RAMAS = [[20,'M400 860 Q401 508 402 155'],[17,'M399 785 Q250 754 150 610'],[17,'M401 785 Q550 754 650 610'],[15,'M399 675 Q262 637 170 465'],[15,'M401 675 Q538 637 630 465'],[12,'M400 545 Q295 501 225 300'],[12,'M400 545 Q505 501 575 300'],[10,'M400 405 Q340 365 300 185'],[10,'M400 405 Q460 365 500 185'],[7,'M401 423 Q435 368 463 344'],[7,'M401 423 Q368 367 340 344'],[7,'M402 282 Q436 227 463 203'],[7,'M402 282 Q368 226 340 203'],[8.5,'M275 734 Q240 727 212 735'],[4,'M236 731 Q208 713 186 709'],[8.5,'M210 682 Q196 620 185 590'],[4,'M194 619 Q178 597 164 588'],[8.5,'M181 651 Q145 628 116 625'],[4,'M140 630 Q129 614 119 607'],[8.5,'M525 734 Q560 727 588 735'],[4,'M564 731 Q592 713 614 709'],[8.5,'M590 682 Q604 620 615 590'],[4,'M606 619 Q622 597 636 588'],[8.5,'M619 651 Q655 628 684 625'],[4,'M660 630 Q671 614 681 607'],[7.5,'M285 614 Q219 592 165 601'],[4,'M210 599 Q185 577 164 571'],[7.5,'M225 551 Q218 488 212 457'],[4,'M217 487 Q203 463 192 452'],[7.5,'M199 514 Q165 487 137 480'],[4,'M160 488 Q150 470 142 463'],[7.5,'M515 614 Q581 592 635 601'],[4,'M590 599 Q615 577 636 571'],[7.5,'M575 551 Q582 488 588 457'],[4,'M583 487 Q597 463 608 452'],[7.5,'M601 514 Q635 487 663 480'],[4,'M640 488 Q650 470 658 463'],[6.0,'M313 474 Q250 439 199 436'],[4,'M241 443 Q220 416 202 406'],[6.0,'M267 400 Q270 337 272 305'],[4,'M270 336 Q260 309 252 297'],[6.0,'M247 357 Q217 324 192 313'],[4,'M213 325 Q205 306 199 297'],[6.0,'M487 474 Q550 439 601 436'],[4,'M559 443 Q580 416 598 406'],[6.0,'M533 400 Q530 337 528 305'],[4,'M530 336 Q540 309 548 297'],[6.0,'M553 357 Q583 324 608 313'],[4,'M587 325 Q595 306 601 297'],[5,'M350 341 Q293 294 246 281'],[4,'M285 297 Q268 266 254 253'],[5,'M324 275 Q335 212 344 182'],[4,'M336 212 Q330 184 325 170'],[5,'M312 236 Q286 199 265 185'],[4,'M283 200 Q278 180 273 170'],[5,'M450 341 Q507 294 554 281'],[4,'M515 297 Q532 266 546 253'],[5,'M476 275 Q465 212 456 182'],[4,'M464 212 Q470 184 475 170'],[5,'M488 236 Q514 199 535 185'],[4,'M517 200 Q522 180 527 170']];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+for (const [x,y,r] of COPA){ el('circle',{cx:x,cy:y,r:r+7},document.getElementById('copa-borde')); el('circle',{cx:x,cy:y,r},document.getElementById('copa')); }
+for (const [w,d] of RAMAS) el('path',{d,'stroke-width':w},document.getElementById('ramas'));
+
+// Lugares dentro de la copa, en una grilla escalonada, revueltos de forma fija para que el árbol se llene parejo.
+function rng(s){ return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const dentro = (x,y) => COPA.some(([cx,cy,r]) => Math.hypot(x-cx, y-cy) <= r - 34);
+const LUGARES = (() => {
+  const l = [], r = rng(11);
+  for (let y = 70, f = 0; y < 790; y += 58, f++) for (let x = 50 + (f % 2) * 29; x < 760; x += 58) if (dentro(x,y)) l.push([x + (r()-.5)*12, y + (r()-.5)*12, (r()-.5)*22]);
+  for (let i = l.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  return l;
+})();
+const COLORES = ['#F07818','#8FD471','#FFFFFF','#4F9622'];
+
+/* ---------- Mostrar las ideas publicadas ---------- */
+const $ = (id) => document.getElementById(id);
+function mostrar(ideas){
+  const minis = $('minis'), lista = $('ideas');
+  minis.textContent = ''; lista.textContent = '';
+  const n = ideas.length;
+  $('cuenta').innerHTML = n ? '<b>' + n + (n === 1 ? ' idea' : ' ideas') + '</b> en el árbol' + (n > LUGARES.length ? ' (se muestran ' + LUGARES.length + ' en la copa)' : '') : 'Todavía no hay ideas publicadas';
+  $('vacio').hidden = n > 0;
+  if (!n) $('vacio').textContent = 'Aún no hay ideas publicadas. Las ideas aparecen aquí cuando la directiva las revisa. ¡La tuya puede ser la primera!';
+  ideas.forEach((it, i) => {
+    const color = i % 4;
+    const li = document.createElement('li');
+    li.className = 'idea c' + color; li.id = 'idea-' + i; li.textContent = it.idea;
+    li.style.transform = 'rotate(' + (((i * 37) % 7) - 3) * .6 + 'deg)';
+    lista.appendChild(li);
+    if (i < LUGARES.length){
+      const [x,y,g] = LUGARES[i];
+      const a = el('g',{class:'mini',transform:'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + g.toFixed(1) + ')',tabindex:'0',role:'link','aria-label':'Idea: ' + it.idea},minis);
+      const p = el('g',{},a);
+      p.style.animationDelay = Math.min(i * 40, 1600) + 'ms';
+      el('rect',{x:-24,y:-21,width:52,height:50,fill:'rgba(6,30,60,.16)'},p);
+      el('rect',{class:'fondo',x:-27,y:-27,width:54,height:54,rx:2,fill:COLORES[color],stroke:color === 2 ? '#DFE6EE' : 'none','stroke-width':2},p);
+      el('rect',{x:-27,y:-27,width:54,height:9,fill:'rgba(6,30,60,.12)'},p);
+      el('path',{d:'M-17 -6 h34 M-17 5 h28 M-17 16 h20',stroke:'#061E3C','stroke-width':3,'stroke-linecap':'round',opacity:.55},p);
+      el('title',{},a).textContent = it.idea;
+      const ir = () => { const c = $('idea-' + i); c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.add('destacada'); setTimeout(() => c.classList.remove('destacada'), 2200); };
+      a.addEventListener('click', ir);
+      a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ir(); } });
+    }
+  });
+}
+
+async function cargar(){
+  if (!URL_PLANILLA){
+    $('cuenta').textContent = 'El árbol virtual se está preparando';
+    $('vacio').hidden = false; $('vacio').textContent = 'Muy pronto vas a poder ver aquí las ideas de la comunidad.';
+    return;
+  }
+  try{
+    const r = await fetch(URL_PLANILLA + '?t=' + Date.now());
+    const d = await r.json();
+    if (!d.ok) throw new Error();
+    mostrar(d.ideas || []);
+  }catch(e){
+    $('cuenta').textContent = 'No pudimos cargar las ideas en este momento';
+    $('vacio').hidden = false; $('vacio').textContent = 'Intenta recargar la página en unos minutos.';
+  }
+}
+
+/* ---------- Enviar una idea ---------- */
+const campo = $('idea'), contador = $('contador'), estado = $('estado'), boton = $('enviar');
+campo.addEventListener('input', () => { const n = campo.value.length; contador.textContent = n + ' / 400'; contador.classList.toggle('lleno', n >= 400); });
+function aviso(tipo, texto){ estado.className = 'estado ' + tipo; estado.textContent = texto; }
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const idea = campo.value.trim();
+  if (idea.length < 5){ aviso('error', 'Escribe tu idea antes de pegarla en el árbol.'); campo.focus(); return; }
+  if (!URL_PLANILLA){ aviso('info', 'El árbol virtual todavía no está conectado. Vuelve a intentarlo pronto.'); return; }
+  boton.disabled = true; boton.textContent = 'Guardando tu idea…';
+  try{
+    const r = await fetch(URL_PLANILLA, { method:'POST', body: JSON.stringify({ idea, web: $('web').value }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error();
+    campo.value = ''; contador.textContent = '0 / 400';
+    aviso('ok', '¡Gracias! Tu idea quedó guardada. La vamos a revisar y pronto aparecerá en el árbol.');
+  }catch(err){
+    aviso('error', 'No pudimos guardar tu idea. Revisa tu conexión e inténtalo de nuevo.');
+  }finally{
+    boton.disabled = false; boton.textContent = 'Pegar mi idea en el árbol';
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>
